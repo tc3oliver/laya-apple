@@ -1,0 +1,569 @@
+{
+ "format": "laya-apple-hardware-report",
+ "format_version": 1,
+ "started_at": "2026-12-29T18:25:51.097278+00:00",
+ "environment": {
+  "soc": "Apple M1 Max",
+  "hw_model": "MacBookPro18,2",
+  "memory_bytes": 68719476736,
+  "memory_gb": 64,
+  "macos": "27.2.1",
+  "macos_build": "26B131",
+  "python": "3.12.1",
+  "packages": {
+   "mlx": "0.32.2",
+   "coremltools": null,
+   "numpy": "2.1.3"
+  },
+  "laya_apple": {
+   "version": "1.7.0",
+   "source": "./laya_apple",
+   "git": {
+    "revision": "5a585c90497bf0b1032cecf8100e64b1f69b091d",
+    "dirty": false
+   }
+  }
+ },
+ "platform": {
+  "profile": {
+   "soc": "Apple M1 Max",
+   "macos": "27.2.1",
+   "macos_build": "26B131",
+   "coremltools": null
+  },
+  "shipped_profile_matches": false,
+  "local_profile": null
+ },
+ "configuration": {
+  "models": [
+   "laya-typed-decisions"
+  ],
+  "quick": true,
+  "offline": true,
+  "warmup": 3,
+  "iters": 20,
+  "mlx_latency": [
+   {
+    "lengths": [
+     64,
+     128,
+     512
+    ],
+    "questions": 1
+   },
+   {
+    "lengths": [
+     128
+    ],
+    "questions": 4
+   }
+  ],
+  "ane_latency": "every registered ANE bucket, 1 question",
+  "routing_shapes": [
+   {
+    "length": 64,
+    "questions": 1
+   },
+   {
+    "length": 96,
+    "questions": 1
+   },
+   {
+    "length": 128,
+    "questions": 1
+   },
+   {
+    "length": 256,
+    "questions": 1
+   },
+   {
+    "length": 512,
+    "questions": 1
+   },
+   {
+    "length": 1024,
+    "questions": 1
+   },
+   {
+    "length": 64,
+    "questions": 4
+   },
+   {
+    "length": 128,
+    "questions": 4
+   }
+  ],
+  "heterogeneous_seconds": 5.0,
+  "latency_process": "in-process (one process for every configuration)"
+ },
+ "models": {
+  "laya-typed-decisions": {
+   "model": "laya-typed-decisions",
+   "repo": "convaiinnovations/laya-typed-decisions",
+   "revision": "f9ab0b228f0fc0f14d873dbc99038f135c2da1b2",
+   "weights_sha256_pinned": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e",
+   "ane_buckets": [
+    64,
+    96,
+    128
+   ],
+   "shipped_auto_ane_buckets": [
+    64,
+    96,
+    128
+   ],
+   "weights_sha256_verified": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e",
+   "mlx_parity": {
+    "status": "ok",
+    "precision": "float16",
+    "tolerance": 0.02,
+    "rows": 200,
+    "skipped_rows": 0,
+    "token_mismatch_cases": 0,
+    "prob_max_abs": 0.0015680869641110928,
+    "action_prob_max_abs": 0.0,
+    "logit_max_abs": 0.0102214515209198,
+    "hard_mismatches": 0,
+    "near_tie_flips": [],
+    "all_finite": true,
+    "repeat_identical": true,
+    "passed": true
+   },
+   "mlx_latency": [
+    {
+     "tool": "laya-apple benchmark",
+     "laya_apple": "1.7.0",
+     "model": "laya-typed-decisions",
+     "device_requested": "gpu",
+     "dtype": "float16",
+     "length": 64,
+     "questions": 1,
+     "load_s": 8.300412446260452e-08,
+     "platform": {
+      "soc": "Apple M1 Max",
+      "macos": "27.2.1",
+      "macos_build": "26B131",
+      "coremltools": null,
+      "python": "3.12.1"
+     },
+     "status": "ok",
+     "backend": "mlx",
+     "device": "gpu",
+     "routing_reason": "gpu_requested",
+     "artifact_revision": "mlx:4fa56de72383:float16",
+     "buckets": [],
+     "forward": {
+      "n": 20,
+      "p50_ms": 13.003312516957521,
+      "p95_ms": 13.084681337932125,
+      "p99_ms": 13.095036261947826,
+      "mean_ms": 12.98270421102643,
+      "min_ms": 12.831166968680918,
+      "max_ms": 13.09762499295175
+     },
+     "predict": {
+      "n": 20,
+      "p50_ms": 13.209291966632009,
+      "p95_ms": 13.483110076049343,
+      "p99_ms": 13.631721996935084,
+      "mean_ms": 13.22662090533413,
+      "min_ms": 12.820124975405633,
+      "max_ms": 13.66887497715652
+     },
+     "samples": {
+      "forward_ms": [
+       13.09762499295175,
+       13.021916965954006,
+       13.057833071798086,
+       13.070959015749395,
+       13.035583076998591,
+       12.98887503799051,
+       12.917499989271164,
+       12.831166968680918,
+       13.084000092931092,
+       13.048207969404757,
+       12.9595419857651,
+       12.909541954286397,
+       12.941458960995078,
+       12.874791049398482,
+       12.965917005203664,
+       13.017749995924532,
+       13.074957998469472,
+       13.019958045333624,
+       12.877875007689,
+       12.858625035732985
+      ],
+      "predict_ms": [
+       13.373000081628561,
+       13.240749947726727,
+       13.090041000396013,
+       13.098625000566244,
+       13.2010419620201,
+       13.119042036123574,
+       13.194374972954392,
+       13.344333972781897,
+       13.207708951085806,
+       13.242292101494968,
+       13.170166057534516,
+       13.379834010265768,
+       13.47333297599107,
+       13.66887497715652,
+       13.210874982178211,
+       13.120874995365739,
+       13.244958012364805,
+       13.219875050708652,
+       13.112292042933404,
+       12.820124975405633
+      ]
+     }
+    },
+    {
+     "tool": "laya-apple benchmark",
+     "laya_apple": "1.7.0",
+     "model": "laya-typed-decisions",
+     "device_requested": "gpu",
+     "dtype": "float16",
+     "length": 128,
+     "questions": 1,
+     "load_s": 8.300412446260452e-08,
+     "platform": {
+      "soc": "Apple M1 Max",
+      "macos": "27.2.1",
+      "macos_build": "26B131",
+      "coremltools": null,
+      "python": "3.12.1"
+     },
+     "status": "ok",
+     "backend": "mlx",
+     "device": "gpu",
+     "routing_reason": "gpu_requested",
+     "artifact_revision": "mlx:4fa56de72383:float16",
+     "buckets": [],
+     "forward": {
+      "n": 20,
+      "p50_ms": 17.68735406221822,
+      "p95_ms": 17.860853602178395,
+      "p99_ms": 17.877004300244153,
+      "mean_ms": 17.6862686581444,
+      "min_ms": 17.46412506327033,
+      "max_ms": 17.881041974760592
+     },
+     "predict": {
+      "n": 20,
+      "p50_ms": 17.689541506115347,
+      "p95_ms": 17.816818435676396,
+      "p99_ms": 17.87549725268036,
+      "mean_ms": 17.679427011171356,
+      "min_ms": 17.52391702029854,
+      "max_ms": 17.890166956931353
+     },
+     "samples": {
+      "forward_ms": [
+       17.856791033409536,
+       17.820582957938313,
+       17.631624941714108,
+       17.6145420409739,
+       17.46412506327033,
+       17.859791056253016,
+       17.615875112824142,
+       17.5599999492988,
+       17.55870901979506,
+       17.537000006996095,
+       17.52129092346877,
+       17.696708091534674,
+       17.760999966412783,
+       17.82325003296137,
+       17.736540990881622,
+       17.74487493094057,
+       17.64904207084328,
+       17.678000032901764,
+       17.71458296570927,
+       17.881041974760592
+      ],
+      "predict_ms": [
+       17.64974999241531,
+       17.697707982733846,
+       17.890166956931353,
+       17.754332977347076,
+       17.71316595841199,
+       17.655833042226732,
+       17.715957947075367,
+       17.535457969643176,
+       17.7034999942407,
+       17.812957987189293,
+       17.591334064491093,
+       17.7680830238387,
+       17.649666988290846,
+       17.68137502949685,
+       17.615500022657216,
+       17.52391702029854,
+       17.60066708084196,
+       17.744208103977144,
+       17.735583009198308,
+       17.54937507212162
+      ]
+     }
+    },
+    {
+     "tool": "laya-apple benchmark",
+     "laya_apple": "1.7.0",
+     "model": "laya-typed-decisions",
+     "device_requested": "gpu",
+     "dtype": "float16",
+     "length": 512,
+     "questions": 1,
+     "load_s": 8.300412446260452e-08,
+     "platform": {
+      "soc": "Apple M1 Max",
+      "macos": "27.2.1",
+      "macos_build": "26B131",
+      "coremltools": null,
+      "python": "3.12.1"
+     },
+     "status": "ok",
+     "backend": "mlx",
+     "device": "gpu",
+     "routing_reason": "gpu_requested",
+     "artifact_revision": "mlx:4fa56de72383:float16",
+     "buckets": [],
+     "forward": {
+      "n": 20,
+      "p50_ms": 57.35435400856659,
+      "p95_ms": 60.75798133388163,
+      "p99_ms": 72.44649626314639,
+      "mean_ms": 58.296543947653845,
+      "min_ms": 56.00608396343887,
+      "max_ms": 75.3686249954626
+     },
+     "predict": {
+      "n": 20,
+      "p50_ms": 56.829771026968956,
+      "p95_ms": 60.55819615139626,
+      "p99_ms": 60.606139245210215,
+      "mean_ms": 57.94037290033884,
+      "min_ms": 56.21499998960644,
+      "max_ms": 60.618125018663704
+     },
+     "samples": {
+      "forward_ms": [
+       56.13745900336653,
+       56.150333024561405,
+       56.00608396343887,
+       56.065291981212795,
+       56.06883391737938,
+       56.17212492506951,
+       56.231125025078654,
+       56.37287499848753,
+       59.181249933317304,
+       59.937541955150664,
+       57.078959071077406,
+       75.3686249954626,
+       59.98900008853525,
+       57.487749960273504,
+       57.37812502775341,
+       57.86933400668204,
+       58.709834003821015,
+       58.55816707480699,
+       57.83758300822228,
+       57.330582989379764
+      ],
+      "predict_ms": [
+       56.58462492283434,
+       60.55504200048745,
+       59.496916946955025,
+       60.618125018663704,
+       59.5385410124436,
+       56.43016705289483,
+       56.99437495786697,
+       59.70508302561939,
+       58.909666957333684,
+       56.37395801022649,
+       56.39970791526139,
+       59.41683310084045,
+       56.27229192759842,
+       56.41737498808652,
+       59.18908305466175,
+       60.19512505736202,
+       56.52891693171114,
+       56.21499998960644,
+       56.30145804025233,
+       56.665167096070945
+      ]
+     }
+    },
+    {
+     "tool": "laya-apple benchmark",
+     "laya_apple": "1.7.0",
+     "model": "laya-typed-decisions",
+     "device_requested": "gpu",
+     "dtype": "float16",
+     "length": 128,
+     "questions": 4,
+     "load_s": 2.0803418010473251e-07,
+     "platform": {
+      "soc": "Apple M1 Max",
+      "macos": "27.2.1",
+      "macos_build": "26B131",
+      "coremltools": null,
+      "python": "3.12.1"
+     },
+     "status": "ok",
+     "backend": "mlx",
+     "device": "gpu",
+     "routing_reason": "gpu_requested",
+     "artifact_revision": "mlx:4fa56de72383:float16",
+     "buckets": [],
+     "forward": {
+      "n": 20,
+      "p50_ms": 54.15552097838372,
+      "p95_ms": 57.56108388886787,
+      "p99_ms": 59.17988320928998,
+      "mean_ms": 54.787854239111766,
+      "min_ms": 53.174000000581145,
+      "max_ms": 59.58458303939551
+     },
+     "predict": {
+      "n": 20,
+      "p50_ms": 54.7253749682568,
+      "p95_ms": 59.34304853435606,
+      "p99_ms": 59.65220968704671,
+      "mean_ms": 55.68089805892669,
+      "min_ms": 53.541291039437056,
+      "max_ms": 59.72949997521937
+     },
+     "samples": {
+      "forward_ms": [
+       54.78508293163031,
+       54.47095795534551,
+       53.48462495021522,
+       56.896917056292295,
+       54.742207983508706,
+       57.22841701935977,
+       57.45458393357694,
+       53.44104196410626,
+       53.229750017635524,
+       53.174000000581145,
+       53.34208393469453,
+       53.3636249601841,
+       53.40691702440381,
+       53.89745801221579,
+       59.58458303939551,
+       53.41341707389802,
+       56.418541935272515,
+       55.111833033151925,
+       54.294582922011614,
+       54.016459034755826
+      ],
+      "predict_ms": [
+       55.03537494223565,
+       56.51675001718104,
+       58.94770799204707,
+       56.074292049743235,
+       56.66574998758733,
+       58.73037502169609,
+       57.187375030480325,
+       53.57133410871029,
+       53.541291039437056,
+       53.87312499806285,
+       53.68933395948261,
+       53.76350006554276,
+       53.84850001428276,
+       53.64383291453123,
+       53.669917047955096,
+       54.415374994277954,
+       57.32233403250575,
+       59.72949997521937,
+       59.322708984836936,
+       54.06958400271833
+      ]
+     }
+    }
+   ],
+   "ane_parity": {
+    "status": "unavailable",
+    "reason": "BackendUnavailableError: device='ane' needs coremltools: install the [ane] extra (uv sync --extra ane)",
+    "build_command": "uv run laya-apple artifacts build laya-typed-decisions"
+   },
+   "routing": {
+    "status": "ok",
+    "routing_profile": null,
+    "auto_ane": {
+     "unavailable": "ane_runtime_unavailable",
+     "buckets": [],
+     "tie_buckets": []
+    },
+    "requests": [
+     {
+      "length": 64,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 96,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 128,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 256,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 512,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 1024,
+      "questions": 1,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 64,
+      "questions": 4,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     },
+     {
+      "length": 128,
+      "questions": 4,
+      "backend": "mlx",
+      "device": "gpu",
+      "routing_reason": "ane_runtime_unavailable"
+     }
+    ],
+    "uses_ane": false
+   },
+   "heterogeneous": {
+    "status": "skipped",
+    "reason": "no validated ANE artifacts on this machine"
+   }
+  }
+ },
+ "matrix": {
+  "mlx": "✓",
+  "ane": "untested",
+  "auto_uses_ane": "no",
+  "heterogeneous": "untested"
+ },
+ "matrix_row": "| Apple M1 Max (64 GB, macOS 27.2.1) | ✓ | untested | no | untested |",
+ "wall_time_s": 18.453657291946
+}
